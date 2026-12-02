@@ -37,62 +37,67 @@ input,select{width:100%;background:#0f1a25;color:var(--ink);border:1px solid var
 .small{font-size:12px;color:var(--dim)}
 .warn{background:#3a2a12;border:1px solid #6b4a18;color:#ffd9a0;border-radius:12px;padding:10px;font-size:13px;margin-bottom:10px}
 .about{display:flex;align-items:center;gap:14px;margin-top:6px}.about img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid var(--line)}.about b{display:block;font-size:15px}.about span{font-size:12px;color:var(--dim)}
+.ar{display:block;font-size:12px;font-weight:400;opacity:.9;direction:rtl;margin-top:1px}label .ar{display:inline;margin-inline-start:6px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>Rig Showdown</h1>
-  <div class="sub">Live room for up to 6 engineers. Same questions, fastest correct answer wins the round.</div>
+  <div class="sub">Live room for up to 6 engineers. Same questions, fastest correct answer wins the round. · غرفة مباشرة لحد ٦ مهندسين. نفس الأسئلة، وأسرع إجابة صح بتكسب الجولة.</div>
 
   <div id="net" class="warn hide"></div>
 
   <div id="s-home">
     <div class="card">
-      <label for="nm">Your name</label>
+      <label for="nm">Your name <span class="ar">اسمك</span></label>
       <input id="nm" maxlength="14" placeholder="e.g. Ahmed" autocomplete="off">
-      <div style="margin-top:12px"><button class="btn" id="b-create">Create a room</button></div>
-      <div style="margin-top:8px"><button class="btn ghost" id="b-join">Join a room</button></div>
+      <div style="margin-top:12px"><button class="btn" id="b-create">Create a room<span class="ar">إنشاء غرفة</span></button></div>
+      <div style="margin-top:8px"><button class="btn ghost" id="b-join">Join a room<span class="ar">الانضمام لغرفة</span></button></div>
     </div>
   </div>
 
   <div id="s-create" class="hide">
     <div class="card">
-      <label for="st">Station</label>
+      <label for="st">Station <span class="ar">المحطة</span></label>
       <select id="st">
         <option value="mud">Mud Pump</option>
         <option value="dw">Drawworks</option>
         <option value="eng">Diesel Engine</option>
         <option value="bop">BOP Closing Unit</option>
       </select>
-      <label for="rd">Questions</label>
+      <label for="rd">Questions <span class="ar">الأسئلة</span></label>
       <select id="rd">
         <option value="5">5 questions</option>
         <option value="10" selected>10 questions</option>
         <option value="15">15 questions</option>
       </select>
-      <div style="margin-top:14px"><button class="btn" id="b-open">Open the room</button></div>
-      <div style="margin-top:8px"><button class="btn ghost" data-home="1">Back</button></div>
+      <div style="margin-top:14px"><button class="btn" id="b-open">Open the room<span class="ar">افتح الغرفة</span></button></div>
+      <div style="margin-top:8px"><button class="btn ghost" data-home="1">Back<span class="ar">رجوع</span></button></div>
     </div>
   </div>
 
   <div id="s-join" class="hide">
     <div class="card">
-      <label for="cd">Room code</label>
+      <label for="cd">Room code <span class="ar">كود الغرفة</span></label>
       <input id="cd" maxlength="4" placeholder="4 letters" autocapitalize="characters" autocomplete="off" style="text-transform:uppercase;letter-spacing:6px;font-size:22px;text-align:center">
-      <div style="margin-top:14px"><button class="btn" id="b-enter">Enter</button></div>
-      <div style="margin-top:8px"><button class="btn ghost" data-home="1">Back</button></div>
+      <div style="margin-top:14px"><button class="btn" id="b-enter">Enter<span class="ar">ادخل</span></button></div>
+      <div style="margin-top:8px"><button class="btn ghost" data-home="1">Back<span class="ar">رجوع</span></button></div>
     </div>
   </div>
 
   <div id="s-lobby" class="hide">
     <div class="card">
-      <div class="small">Room code</div>
+      <div class="small">Room code · كود الغرفة</div>
       <div class="code" id="lcode">----</div>
       <div class="small" style="text-align:center">Share this code. Up to 6 players.</div>
-      <div style="margin:12px 0 4px" class="small" id="lst">Players</div>
+      <div id="invite" class="hide" style="margin-top:10px">
+        <a class="btn" id="b-wa" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box">Invite on WhatsApp<span class="ar">ادعُ صحابك على واتساب</span></a>
+        <div style="margin-top:8px"><button class="btn ghost" id="b-copy">Copy link<span class="ar">انسخ الرابط</span></button></div>
+      </div>
+<div style="margin:12px 0 4px" class="small" id="lst">Players</div>
       <div id="lplayers"></div>
-      <div style="margin-top:14px"><button class="btn hide" id="b-start">Start the race</button></div>
-      <div class="small" id="lwait" style="margin-top:10px">Waiting for the host to start...</div>
+      <div style="margin-top:14px"><button class="btn hide" id="b-start">Start the race<span class="ar">ابدأ السباق</span></button></div>
+      <div class="small" id="lwait" style="margin-top:10px">Waiting for the host to start... · في انتظار المضيف ليبدأ</div>
     </div>
   </div>
 
@@ -116,7 +121,7 @@ input,select{width:100%;background:#0f1a25;color:var(--ink);border:1px solid var
       <div class="tag" id="r-tag">Answer</div>
       <div class="q" id="r-a"></div>
       <div id="r-board"></div>
-      <div style="margin-top:12px"><button class="btn hide" id="b-next">Next question</button></div>
+      <div style="margin-top:12px"><button class="btn hide" id="b-next">Next question<span class="ar">السؤال التالي</span></button></div>
     </div>
   </div>
 
@@ -124,7 +129,7 @@ input,select{width:100%;background:#0f1a25;color:var(--ink);border:1px solid var
     <div class="card">
       <div class="win" id="e-win">Winner</div>
       <div id="e-board"></div>
-      <div style="margin-top:14px"><button class="btn" data-home="1">Back to the start</button></div>
+      <div style="margin-top:14px"><button class="btn" data-home="1">Back to the start<span class="ar">الرجوع للبداية</span></button></div>
     </div>
   </div>
 
@@ -134,7 +139,7 @@ input,select{width:100%;background:#0f1a25;color:var(--ink);border:1px solid var
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.3.5/dist/mqtt.min.js"></script>
 <script>
 var $=function(id){return document.getElementById(id)};
-var BROKERS=["wss://broker.hivemq.com:8884/mqtt","wss://broker.emqx.io:8084/mqtt"];
+var BROKERS=["wss://broker.hivemq.com:8884/mqtt","wss://broker.emqx.io:8084/mqtt","wss://test.mosquitto.org:8081/mqtt"];
 var QSEC=25;
 var st={me:null,name:"",host:false,code:"",station:"mud",rounds:10,qs:[],qi:-1,players:[],scores:{},ans:{},client:null,broker:0,timer:null,t0:0,lock:false,lastRes:null};
 
@@ -184,6 +189,7 @@ function nextQ(){
   if(st.qi>=st.qs.length){send({k:"end",board:board()});endScreen(board());return}
   st.ans={};st.lock=false;st.t0=Date.now();
   send({k:"q",i:st.qi,idx:st.qs[st.qi],t0:st.t0});
+  var qq=st.qi;setTimeout(function(){if(st.qi===qq&&!st.lock)hostScore()},QSEC*1000+5000);
   renderQuestion(st.qi,st.qs[st.qi],st.t0);
 }
 function board(){
@@ -208,7 +214,7 @@ function hostScore(){
   st.lastRes=res;send(res);
   showResults(res,q);
   $("b-next").classList.remove("hide");
-  $("b-next").textContent=(st.qi+1>=st.qs.length)?"Show the winner":"Next question";
+  $("b-next").innerHTML=(st.qi+1>=st.qs.length)?"Show the winner<span class='ar'>اعرض الفائز</span>":"Next question<span class='ar'>السؤال التالي</span>";
   $("b-next").onclick=function(){ if(st.qi+1>=st.qs.length){var b=board();send({k:"end",board:b});endScreen(b)} else nextQ() };
 }
 
@@ -331,6 +337,19 @@ function onMsg(m){
   if(m.k==="end"){endScreen(m.board||[]);return}
 }
 
+function inviteLink(){return location.origin+location.pathname+"?room="+st.code}
+function setInvite(){
+  var l=inviteLink();
+  var msg="Join my Rig Showdown race! Tap the link, type your name and join: "+l;
+  $("b-wa").href="https://wa.me/?text="+encodeURIComponent(msg);
+  $("b-copy").onclick=function(){
+    var b=$("b-copy");
+    function ok(){b.innerHTML="Link copied<span class='ar'>تم النسخ</span>";setTimeout(function(){b.innerHTML="Copy link<span class='ar'>انسخ الرابط</span>"},2000)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(l).then(ok,function(){window.prompt("Copy this link",l)})}
+    else{window.prompt("Copy this link",l)}
+  };
+  $("invite").classList.remove("hide");
+}
 /* ---------- boot ---------- */
 function boot(){
   st.me=uid();
@@ -345,7 +364,7 @@ function boot(){
     st.station=$("st").value;st.rounds=parseInt($("rd").value,10)||10;
     st.code=makeCode();st.host=true;st.players=[{id:st.me,name:st.name}];st.scores={};st.scores[st.me]=0;
     connect(function(){publishLobby()});
-    $("lcode").textContent=st.code;$("b-start").classList.remove("hide");$("lwait").classList.add("hide");
+    $("lcode").textContent=st.code;setInvite();$("b-start").classList.remove("hide");$("lwait").classList.add("hide");
     renderLobby();show("s-lobby");
     setTimeout(publishLobby,900);
   };
@@ -355,6 +374,19 @@ function boot(){
     st.code=c;joinRoom();
   };
   $("b-start").onclick=function(){hostStart()};
+  var qm=(location.search.match(/[?&]room=([A-Za-z]{4})(?:&|$)/)||[])[1];
+  if(qm){
+    var rc=qm.toUpperCase();
+    $("b-create").parentNode.classList.add("hide");
+    $("b-join").innerHTML="Join room "+rc+'<span class="ar">انضم للغرفة</span>';
+    $("b-join").classList.remove("ghost");
+    $("b-join").onclick=function(){
+      st.name=($("nm").value||"").trim().slice(0,14);
+      if(!st.name){$("nm").focus();return}
+      st.code=rc;joinRoom();
+    };
+    var sb=document.querySelector(".sub");sb.textContent="You are invited to a live race. Type your name and tap Join. · اتدعيت لسباق مباشر. اكتب اسمك واضغط انضم.";
+  }
   Array.prototype.forEach.call(document.querySelectorAll("[data-home]"),function(b){b.onclick=function(){location.reload()}});
   // name first: the create button on the home screen opens options first
   $("b-create").onclick=function(){
