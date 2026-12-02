@@ -374,7 +374,7 @@ function boot(){
     st.code=c;joinRoom();
   };
   $("b-start").onclick=function(){hostStart()};
-  var qm=(location.search.match(/[?&]room=([A-Za-z]{4})(?:&|$)/)||[])[1];
+  var qm=(location.search.match(/[?&]room=([A-Za-z0-9]{4})(?:&|$)/)||[])[1];
   if(qm){
     var rc=qm.toUpperCase();
     $("b-create").parentNode.classList.add("hide");
