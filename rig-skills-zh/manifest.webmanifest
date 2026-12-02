@@ -1,0 +1,27 @@
+{
+  "name": "钻机技能 - 蛇梯棋",
+  "short_name": "钻机技能",
+  "description": "四个钻机站点，346道题。给钻机工程师的蛇梯棋。免费，可离线使用，无需注册。设计：Osama Gouda。",
+  "id": "./",
+  "start_url": "./index.html?src=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait",
+  "background_color": "#0e141b",
+  "theme_color": "#0e141b",
+  "lang": "zh-Hans",
+  "dir": "ltr",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "泥浆泵", "short_name": "泥浆泵", "url": "mud.html", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "绞车", "short_name": "绞车", "url": "dw.html", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "柴油机", "short_name": "柴油机", "url": "eng.html", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "防喷器关井装置", "short_name": "防喷器", "url": "bop.html", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
