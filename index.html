@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e141b">
+<title>Rig Showdown - Designed by Osama Gouda</title>
+<style>
+:root{--bg:#0e141b;--card:#16212d;--line:#243446;--ink:#e8eef5;--dim:#9fb0c2;--acc:#ff8a1f;--good:#2fbf7a;--bad:#ff6b6b}
+*{box-sizing:border-box}
+html,body{margin:0;background:radial-gradient(1200px 700px at 70% -10%,#1d3347 0%,var(--bg) 60%) fixed;color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.45;min-height:100%}
+.wrap{max-width:560px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:20px;margin:6px 0 2px}
+.sub{color:var(--dim);font-size:13px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.btn{display:inline-block;border:0;border-radius:12px;padding:13px 18px;font-size:15px;font-weight:800;background:var(--acc);color:#1a1206;cursor:pointer;width:100%}
+.btn.ghost{background:#223245;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--dim);margin:10px 0 5px}
+input,select{width:100%;background:#0f1a25;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px;font-size:16px}
+.code{font-size:34px;font-weight:900;letter-spacing:6px;text-align:center;color:var(--acc);margin:6px 0 2px}
+.pl{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.pl:last-child{border-bottom:0}
+.opt{display:block;width:100%;text-align:left;background:#1b2836;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;font-size:14px;cursor:pointer}
+.opt.right{background:#12351f;border-color:var(--good)}
+.opt.wrong{background:#3a1a1a;border-color:var(--bad)}
+.q{font-size:16px;font-weight:600;margin:8px 0 12px}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:#223245;color:#cfe}
+.bar{height:6px;background:#223245;border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;background:var(--acc);width:100%;transition:width .25s linear}
+.timer{font-size:12px;color:var(--dim);text-align:right}
+.win{text-align:center;font-size:22px;font-weight:900;color:var(--acc);margin:10px 0}
+.rank{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.rank b{color:var(--acc)}
+.foot{text-align:center;color:var(--dim);font-size:12px;margin-top:18px}
+.hide{display:none}
+.small{font-size:12px;color:var(--dim)}
+.warn{background:#3a2a12;border:1px solid #6b4a18;color:#ffd9a0;border-radius:12px;padding:10px;font-size:13px;margin-bottom:10px}
+.about{display:flex;align-items:center;gap:14px;margin-top:6px}.about img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid var(--line)}.about b{display:block;font-size:15px}.about span{font-size:12px;color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Rig Showdown</h1>
+  <div class="sub">Live room for up to 6 engineers. Same questions, fastest correct answer wins the round.</div>
+
+  <div id="net" class="warn hide"></div>
+
+  <div id="s-home">
+    <div class="card">
+      <label for="nm">Your name</label>
+      <input id="nm" maxlength="14" placeholder="e.g. Ahmed" autocomplete="off">
+      <div style="margin-top:12px"><button class="btn" id="b-create">Create a room</button></div>
+      <div style="margin-top:8px"><button class="btn ghost" id="b-join">Join a room</button></div>
+    </div>
+  </div>
+
+  <div id="s-create" class="hide">
+    <div class="card">
+      <label for="st">Station</label>
+      <select id="st">
+        <option value="mud">Mud Pump</option>
+        <option value="dw">Drawworks</option>
+        <option value="eng">Diesel Engine</option>
+        <option value="bop">BOP Closing Unit</option>
+      </select>
+      <label for="rd">Questions</label>
+      <select id="rd">
+        <option value="5">5 questions</option>
+        <option value="10" selected>10 questions</option>
+        <option value="15">15 questions</option>
+      </select>
+      <div style="margin-top:14px"><button class="btn" id="b-open">Open the room</button></div>
+      <div style="margin-top:8px"><button class="btn ghost" data-home="1">Back</button></div>
+    </div>
+  </div>
+
+  <div id="s-join" class="hide">
+    <div class="card">
+      <label for="cd">Room code</label>
+      <input id="cd" maxlength="4" placeholder="4 letters" autocapitalize="characters" autocomplete="off" style="text-transform:uppercase;letter-spacing:6px;font-size:22px;text-align:center">
+      <div style="margin-top:14px"><button class="btn" id="b-enter">Enter</button></div>
+      <div style="margin-top:8px"><button class="btn ghost" data-home="1">Back</button></div>
+    </div>
+  </div>
+
+  <div id="s-lobby" class="hide">
+    <div class="card">
+      <div class="small">Room code</div>
+      <div class="code" id="lcode">----</div>
+      <div class="small" style="text-align:center">Share this code. Up to 6 players.</div>
+      <div style="margin:12px 0 4px" class="small" id="lst">Players</div>
+      <div id="lplayers"></div>
+      <div style="margin-top:14px"><button class="btn hide" id="b-start">Start the race</button></div>
+      <div class="small" id="lwait" style="margin-top:10px">Waiting for the host to start...</div>
+    </div>
+  </div>
+
+  <div id="s-play" class="hide">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="tag" id="p-tag">Q</span>
+        <span class="small" id="p-prog"></span>
+      </div>
+      <div class="bar"><i id="p-bar"></i></div>
+      <div class="timer" id="p-timer"></div>
+      <div class="q" id="p-q"></div>
+      <div id="p-opts"></div>
+      <div id="p-note" class="small"></div>
+    </div>
+    <div class="card"><div class="small" style="margin-bottom:6px">Live scores</div><div id="p-board"></div></div>
+  </div>
+
+  <div id="s-res" class="hide">
+    <div class="card">
+      <div class="tag" id="r-tag">Answer</div>
+      <div class="q" id="r-a"></div>
+      <div id="r-board"></div>
+      <div style="margin-top:12px"><button class="btn hide" id="b-next">Next question</button></div>
+    </div>
+  </div>
+
+  <div id="s-end" class="hide">
+    <div class="card">
+      <div class="win" id="e-win">Winner</div>
+      <div id="e-board"></div>
+      <div style="margin-top:14px"><button class="btn" data-home="1">Back to the start</button></div>
+    </div>
+  </div>
+
+  <div class="card about"><img src="osama.jpg" alt="Engr. Osama Gouda"><div><b>Engr. Osama Gouda</b><span>Designed by Osama Gouda</span></div></div>
+  <div class="foot">Designed by Osama Gouda</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.3.5/dist/mqtt.min.js"></script>
+<script>
+var $=function(id){return document.getElementById(id)};
+var BROKERS=["wss://broker.hivemq.com:8884/mqtt","wss://broker.emqx.io:8084/mqtt"];
+var QSEC=25;
+var st={me:null,name:"",host:false,code:"",station:"mud",rounds:10,qs:[],qi:-1,players:[],scores:{},ans:{},client:null,broker:0,timer:null,t0:0,lock:false,lastRes:null};
+
+function uid(){return Math.random().toString(36).slice(2,8)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function show(id){["s-home","s-create","s-join","s-lobby","s-play","s-res","s-end"].forEach(function(s){$(s).classList.toggle("hide",s!==id)})}
+function netMsg(t){var n=$("net");n.textContent=t;n.classList.remove("hide")}
+function netOk(){$("net").classList.add("hide")}
+
+/* ---------- transport: MQTT over WebSocket, public broker, room = topic ---------- */
+function topic(){return "rigskills/race/"+st.code}
+function connect(cb){
+  if(st.client&&st.client.connected){cb&&cb();return}
+  var url=BROKERS[st.broker%BROKERS.length];
+  var c=mqtt.connect(url,{clientId:"rigrace_"+uid(),clean:true,reconnectPeriod:3000,connectTimeout:8000,keepalive:30});
+  st.client=c;
+  var done=false;
+  c.on("connect",function(){done=true;netOk();c.subscribe(topic(),{qos:0});cb&&cb()});
+  c.on("message",function(t,p){try{onMsg(JSON.parse(p.toString()))}catch(e){}});
+  c.on("error",function(){});
+  c.on("close",function(){if(!done){try{c.end(true)}catch(e){};st.broker++;if(st.broker<BROKERS.length){setTimeout(function(){connect(cb)},300)}}});
+  setTimeout(function(){if(!done){netMsg("Connecting... if this stays, the game needs an internet connection.")}},9000);
+}
+function send(o){if(st.client&&st.client.connected)st.client.publish(topic(),JSON.stringify(o),{qos:0})}
+
+/* ---------- room codes ---------- */
+function makeCode(){var a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",s="";for(var i=0;i<4;i++)s+=a[Math.floor(Math.random()*a.length)];return s}
+
+/* ---------- host side ---------- */
+function publishLobby(){send({k:"lobby",host:st.me,code:st.code,station:st.station,rounds:st.rounds,players:st.players})}
+function renderLobby(){
+  $("lcode").textContent=st.code;
+  $("lplayers").innerHTML=st.players.map(function(p){return '<div class="pl"><span>'+esc(p.name)+(p.id===st.host?' <span class="small">(host)</span>':'')+'</span><span class="small">'+(st.players.length)+'/6</span></div>'}).join("");
+}
+function hostStart(){
+  var all=(window.RQ&&RQ[st.station])||[];
+  if(!all.length){netMsg("Questions did not load. Check the connection and reload.");return}
+  var idx=[];for(var i=0;i<all.length;i++)idx.push(i);
+  for(var j=idx.length-1;j>0;j--){var k=Math.floor(Math.random()*(j+1));var t=idx[j];idx[j]=idx[k];idx[k]=t}
+  st.qs=idx.slice(0,Math.min(st.rounds,idx.length));
+  st.qi=-1;st.scores={};st.players.forEach(function(p){st.scores[p.id]=0});
+  send({k:"start",qs:st.qs,station:st.station,players:st.players});
+  nextQ();
+}
+function nextQ(){
+  st.qi++;
+  if(st.qi>=st.qs.length){send({k:"end",board:board()});endScreen(board());return}
+  st.ans={};st.lock=false;st.t0=Date.now();
+  send({k:"q",i:st.qi,idx:st.qs[st.qi],t0:st.t0});
+  renderQuestion(st.qi,st.qs[st.qi],st.t0);
+}
+function board(){
+  return st.players.map(function(p){return {id:p.id,name:p.name,pts:st.scores[p.id]||0}}).sort(function(a,b){return b.pts-a.pts});
+}
+function hostGotAnswer(m){
+  if(st.qi<0||m.i!==st.qi)return;
+  if(st.ans[m.id])return;
+  st.ans[m.id]=m;
+  if(Object.keys(st.ans).length>=st.players.length)setTimeout(hostScore,250);
+}
+function hostScore(){
+  if(st.lock)return;st.lock=true;
+  var all=(window.RQ&&RQ[st.station])||[],q=all[st.qs[st.qi]];
+  var gained={};
+  st.players.forEach(function(p){
+    var a=st.ans[p.id],ok=a&&a.pick===q.a,pts=0;
+    if(ok)pts=100+Math.max(0,50-Math.floor((a.ms||0)/500));
+    gained[p.id]=pts;st.scores[p.id]=(st.scores[p.id]||0)+pts;
+  });
+  var res={k:"res",i:st.qi,a:q.a,ok:q.a,gained:gained,board:board()};
+  st.lastRes=res;send(res);
+  showResults(res,q);
+  $("b-next").classList.remove("hide");
+  $("b-next").textContent=(st.qi+1>=st.qs.length)?"Show the winner":"Next question";
+  $("b-next").onclick=function(){ if(st.qi+1>=st.qs.length){var b=board();send({k:"end",board:b});endScreen(b)} else nextQ() };
+}
+
+/* ---------- player side ---------- */
+function joinRoom(){
+  st.host=false;
+  connect(function(){send({k:"hello",id:st.me,name:st.name,code:st.code})});
+  $("lcode").textContent=st.code;
+  $("b-start").classList.add("hide");$("lwait").classList.remove("hide");
+  show("s-lobby");
+  setTimeout(function(){if(st.players.length<2)send({k:"hello",id:st.me,name:st.name,code:st.code})},1200);
+}
+
+/* ---------- shared screens ---------- */
+function renderQuestion(i,idx,t0){
+  var all=(window.RQ&&RQ[st.station])||[],q=all[idx];
+  if(!q)return;
+  $("p-tag").textContent=q.t||"Question";
+  $("p-prog").textContent="Question "+(i+1)+" of "+st.qs.length;
+  $("p-q").textContent=q.q;
+  st.answered=false;
+  var opts=shuffleOpts(q,idx);
+  $("p-opts").innerHTML=opts.map(function(o,k){return '<button class="opt" data-o="'+k+'">'+esc(o)+'</button>'}).join("");
+  $("p-note").textContent="";
+  Array.prototype.forEach.call(document.querySelectorAll("#p-opts .opt"),function(b){
+    b.onclick=function(){pickAnswer(b,q,opts)};
+  });
+  $("p-board").innerHTML=board().map(function(p){return '<div class="pl"><span>'+esc(p.name)+'</span><b>'+p.pts+'</b></div>'}).join("");
+  startTimer(t0);
+  show("s-play");
+}
+function shuffleOpts(q,seed){
+  var arr=[q.a].concat(q.w||[]),n=arr.length,s=(seed+7)*9301+49297;
+  for(var i=n-1;i>0;i--){s=(s*9301+49297)%233280;var j=s%(i+1);var t=arr[i];arr[i]=arr[j];arr[j]=t}
+  return arr;
+}
+function pickAnswer(btn,q,opts){
+  if(st.answered)return;
+  st.answered=true;
+  var ms=Date.now()-st.t0;
+  Array.prototype.forEach.call(document.querySelectorAll("#p-opts .opt"),function(b){b.disabled=true});
+  btn.classList.add(btn.textContent===q.a?"right":"wrong");
+  if(btn.textContent!==q.a){
+    Array.prototype.forEach.call(document.querySelectorAll("#p-opts .opt"),function(b){if(b.textContent===q.a)b.classList.add("right")});
+  }
+  $("p-note").textContent="Answer sent. Waiting for the others...";
+  if(st.host){hostGotAnswer({id:st.me,i:st.qi,pick:btn.textContent,ms:ms})}
+  else send({k:"ans",id:st.me,i:st.qi,pick:btn.textContent,ms:ms});
+}
+function startTimer(t0){
+  clearInterval(st.timer);
+  var end=t0+QSEC*1000;
+  function tick(){
+    var left=Math.max(0,end-Date.now());
+    $("p-bar").style.width=(left/(QSEC*1000)*100)+"%";
+    $("p-timer").textContent=Math.ceil(left/1000)+"s";
+    if(left<=0){
+      clearInterval(st.timer);
+      if(!st.answered){
+        st.answered=true;
+        $("p-note").textContent="Time up.";
+        if(st.host)hostGotAnswer({id:st.me,i:st.qi,pick:"",ms:QSEC*1000});
+        else send({k:"ans",id:st.me,i:st.qi,pick:"",ms:QSEC*1000});
+      }
+      if(st.host)setTimeout(hostScore,1200);
+    }
+  }
+  tick();st.timer=setInterval(tick,200);
+}
+function showResults(res,q){
+  clearInterval(st.timer);
+  $("r-tag").textContent="Right answer";
+  $("r-a").textContent=res.a;
+  $("r-board").innerHTML=res.board.map(function(p,k){
+    var g=res.gained&&res.gained[p.id]||0;
+    return '<div class="rank"><span>'+(k+1)+". "+esc(p.name)+(g?' <span class="small">+'+g+'</span>':'')+'</span><b>'+p.pts+'</b></div>';
+  }).join("");
+  $("b-next").classList.add("hide");
+  show("s-res");
+  if(!st.host)setTimeout(function(){/* host drives the next question */},10);
+}
+function endScreen(b){
+  clearInterval(st.timer);
+  var top=b[0];
+  $("e-win").textContent=top?(top.name+" wins!"):"Race over";
+  $("e-board").innerHTML=b.map(function(p,k){return '<div class="rank"><span>'+(k+1)+". "+esc(p.name)+'</span><b>'+p.pts+'</b></div>'}).join("");
+  show("s-end");
+}
+
+/* ---------- messages ---------- */
+function onMsg(m){
+  if(!m||!m.k)return;
+  if(m.k==="hello"&&st.host){
+    if(st.players.length>=6){send({k:"full",to:m.id});return}
+    if(!st.players.some(function(p){return p.id===m.id})){st.players.push({id:m.id,name:m.name});st.scores[m.id]=st.scores[m.id]||0}
+    renderLobby();publishLobby();
+    return;
+  }
+  if(m.k==="full"&&m.to===st.me){netMsg("That room is full (6 players).");show("s-home");return}
+  if(m.k==="lobby"){
+    if(st.host)return;
+    st.players=m.players||[];st.station=m.station||st.station;st.rounds=m.rounds||st.rounds;
+    renderLobby();show("s-lobby");return;
+  }
+  if(m.k==="start"){
+    if(st.host)return;
+    st.qs=m.qs;st.station=m.station;st.players=m.players||st.players;st.scores={};
+    st.players.forEach(function(p){st.scores[p.id]=0});
+    st.qi=-1;return;
+  }
+  if(m.k==="q"){
+    if(st.host)return;
+    st.qi=m.i;st.answered=false;st.t0=m.t0;renderQuestion(m.i,m.idx,m.t0);return;
+  }
+  if(m.k==="ans"&&st.host){hostGotAnswer(m);return}
+  if(m.k==="res"&&!st.host){
+    var all=(window.RQ&&RQ[st.station])||[];
+    showResults(m,all[st.qs[m.i]]);return;
+  }
+  if(m.k==="end"){endScreen(m.board||[]);return}
+}
+
+/* ---------- boot ---------- */
+function boot(){
+  st.me=uid();
+  fetch("race-questions.json").then(function(r){return r.json()}).then(function(j){window.RQ=j}).catch(function(){
+    netMsg("Question file did not load. Reload the page.");
+  });
+  $("b-join").onclick=function(){
+    st.name=($("nm").value||"").trim().slice(0,14)||"Player";
+    show("s-join");$("cd").focus();
+  };
+  $("b-open").onclick=function(){
+    st.station=$("st").value;st.rounds=parseInt($("rd").value,10)||10;
+    st.code=makeCode();st.host=true;st.players=[{id:st.me,name:st.name}];st.scores={};st.scores[st.me]=0;
+    connect(function(){publishLobby()});
+    $("lcode").textContent=st.code;$("b-start").classList.remove("hide");$("lwait").classList.add("hide");
+    renderLobby();show("s-lobby");
+    setTimeout(publishLobby,900);
+  };
+  $("b-enter").onclick=function(){
+    var c=($("cd").value||"").trim().toUpperCase();
+    if(c.length!==4){$("cd").focus();return}
+    st.code=c;joinRoom();
+  };
+  $("b-start").onclick=function(){hostStart()};
+  Array.prototype.forEach.call(document.querySelectorAll("[data-home]"),function(b){b.onclick=function(){location.reload()}});
+  // name first: the create button on the home screen opens options first
+  $("b-create").onclick=function(){
+    st.name=($("nm").value||"").trim().slice(0,14)||"Player";
+    show("s-create");
+  };
+}
+boot();
+</script>
+</body>
+</html>
