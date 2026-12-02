@@ -43,7 +43,7 @@ input,select{width:100%;background:#0f1a25;color:var(--ink);border:1px solid var
 <body>
 <div class="wrap">
   <h1>Rig Showdown</h1>
-  <div class="sub">Live room for up to 6 engineers. Same questions, fastest correct answer wins the round. · غرفة مباشرة لحد ٦ مهندسين. نفس الأسئلة، وأسرع إجابة صح بتكسب الجولة.</div>
+  <div class="sub">Live room for up to 6 engineers. Same questions, fastest correct answer wins the round.<br><span dir="rtl">غرفة مباشرة لحد ٦ مهندسين. نفس الأسئلة، وأسرع إجابة صح بتكسب الجولة.</span></div>
 
   <div id="net" class="warn hide"></div>
 
@@ -97,7 +97,7 @@ input,select{width:100%;background:#0f1a25;color:var(--ink);border:1px solid var
 <div style="margin:12px 0 4px" class="small" id="lst">Players</div>
       <div id="lplayers"></div>
       <div style="margin-top:14px"><button class="btn hide" id="b-start">Start the race<span class="ar">ابدأ السباق</span></button></div>
-      <div class="small" id="lwait" style="margin-top:10px">Waiting for the host to start... · في انتظار المضيف ليبدأ</div>
+      <div class="small" id="lwait" style="margin-top:10px">Waiting for the host to start...<br><span dir="rtl">في انتظار المضيف ليبدأ</span></div>
     </div>
   </div>
 
@@ -385,7 +385,7 @@ function boot(){
       if(!st.name){$("nm").focus();return}
       st.code=rc;joinRoom();
     };
-    var sb=document.querySelector(".sub");sb.textContent="You are invited to a live race. Type your name and tap Join. · اتدعيت لسباق مباشر. اكتب اسمك واضغط انضم.";
+    var sb=document.querySelector(".sub");sb.innerHTML="You are invited to a live race. Type your name and tap Join.<br><span dir='rtl'>اتدعيت لسباق مباشر. اكتب اسمك واضغط انضم.</span>";
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-home]"),function(b){b.onclick=function(){location.reload()}});
   // name first: the create button on the home screen opens options first
